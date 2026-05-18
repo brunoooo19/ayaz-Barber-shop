@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayaz Barber Shop – Berlin Prenzlauer Berg</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a94d;
+      --gold-light: #e2c06a;
+      --black: #080808;
+      --dark: #101010;
+      --dark2: #181818;
+      --border: #232323;
+      --text: #f0ede8;
+      --muted: #7a7a7a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── Scroll animation classes ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-52px);
+      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(52px);
+      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.18s; }
+    .d3 { transition-delay: 0.28s; }
+    .d4 { transition-delay: 0.38s; }
+    .d5 { transition-delay: 0.48s; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 200;
+      padding: 1.6rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(14px);
+      border-color: var(--border);
+    }
+    .nav-brand {
+      font-size: 0.85rem; letter-spacing: 0.28em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, #1c1300 0%, var(--black) 65%);
+    }
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(201,169,77,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,77,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      animation: gridDrift 24s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to   { transform: translateY(64px); }
+    }
+    .hero-pretag {
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0; animation: riseIn 1s ease 0.2s forwards;
+      margin-bottom: 1.6rem;
+    }
+    h1.hero-title {
+      font-size: clamp(3.4rem, 9vw, 7.5rem);
+      font-weight: 400; line-height: 0.96; letter-spacing: 0.02em;
+      opacity: 0; animation: riseIn 1s ease 0.45s forwards;
+    }
+    h1.hero-title em {
+      display: block; font-style: normal; color: var(--gold);
+    }
+    .hero-sub {
+      font-family: Arial, sans-serif;
+      margin-top: 2rem; font-size: 0.78rem; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--muted);
+      opacity: 0; animation: riseIn 1s ease 0.7s forwards;
+    }
+    .hero-btns {
+      margin-top: 3rem; display: flex; gap: 1.4rem;
+      opacity: 0; animation: riseIn 1s ease 0.95s forwards;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block; text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.95rem 2.4rem; cursor: pointer; border: none;
+      transition: transform 0.2s ease, background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-gold { background: var(--gold); color: var(--black); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* scroll indicator */
+    .scroll-cue {
+      position: absolute; bottom: 2.2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
+    }
+    .scroll-cue span {
+      font-family: Arial, sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .cue-line {
+      width: 1px; height: 46px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: linePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes linePulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7.5rem 3rem; }
+    .inner { max-width: 1120px; margin: 0 auto; }
+
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.42em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+    h2.heading {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 400; line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+    .rule { width: 56px; height: 1px; background: var(--gold); margin-bottom: 3rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+    .about-body p {
+      color: var(--muted); line-height: 1.95; font-size: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .stats { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stat {
+      border: 1px solid var(--border); padding: 2rem 2.2rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .stat:hover { border-color: var(--gold); background: rgba(201,169,77,0.03); }
+    .stat-num {
+      font-size: 2.8rem; color: var(--gold); font-weight: 400; line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 0; background: var(--black);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-strip {
+      display: grid; grid-template-columns: 1fr 1fr;
+      height: 480px;
+    }
+    .gphoto {
+      overflow: hidden; position: relative;
+    }
+    .gphoto img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(.22,1,.36,1);
+      filter: brightness(0.82);
+    }
+    .gphoto:hover img { transform: scale(1.04); filter: brightness(0.95); }
+    .gphoto-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .gphoto-right {
+      display: flex; flex-direction: column;
+    }
+    .gphoto-right .gphoto {
+      flex: 1; border-left: 1px solid var(--border);
+    }
+    .gphoto-right .gphoto:first-child { border-bottom: 1px solid var(--border); }
+    @media (max-width: 900px) {
+      .gallery-strip { grid-template-columns: 1fr; height: auto; }
+      .gphoto { height: 280px; }
+      .gphoto-right { flex-direction: row; }
+      .gphoto-right .gphoto { height: 220px; border-left: none; border-top: 1px solid var(--border); }
+      .gphoto-right .gphoto:first-child { border-right: 1px solid var(--border); border-bottom: none; }
+    }
+
+    /* ── SERVICES / PRICE LIST ── */
+    #services { background: var(--black); }
+    .price-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0 5rem;
+      align-items: start;
+    }
+    .price-col { display: flex; flex-direction: column; }
+    .price-col-head {
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--gold);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+    .price-item {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: baseline; gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .price-item:last-child { border-bottom: none; }
+    .pi-name { font-size: 1rem; color: var(--text); letter-spacing: 0.01em; }
+    .pi-sub {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem; color: var(--muted);
+      margin-top: 0.25rem; line-height: 1.5;
+    }
+    .pi-price {
+      font-size: 1.15rem; color: var(--gold);
+      font-weight: 400; white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .price-vip {
+      grid-column: 1 / -1;
+      margin-top: 1.5rem;
+      border: 1px solid var(--gold);
+      padding: 2rem 2.5rem;
+      background: rgba(201,169,77,0.03);
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 2rem;
+      transition: background 0.3s;
+    }
+    .price-vip:hover { background: rgba(201,169,77,0.07); }
+    .vip-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .vip-name { font-size: 1.25rem; color: var(--text); }
+    .vip-desc {
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem; color: var(--muted);
+      margin-top: 0.4rem; line-height: 1.55;
+    }
+    .vip-price { font-size: 2rem; color: var(--gold); font-weight: 400; }
+    @media (max-width: 900px) {
+      .price-wrap { grid-template-columns: 1fr; gap: 0; }
+      .price-vip { grid-template-columns: 1fr auto; }
+    }
+
+    /* ── PAYMENT ── */
+    .payment-row {
+      display: flex; align-items: center; gap: 1rem;
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(201,169,77,0.3);
+    }
+    .pay-label {
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .pay-badges { display: flex; gap: 0.75rem; align-items: center; }
+    .pay-badge {
+      border: 1px solid var(--border); padding: 0.4rem 0.85rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem; color: var(--text);
+      letter-spacing: 0.06em; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .pay-badge svg { flex-shrink: 0; }
+
+    /* ── HOURS ── */
+    #hours { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .hours-table { border: 1px solid var(--border); }
+    .hr {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 1.05rem 1.5rem; border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .hr:last-child { border-bottom: none; }
+    .hr:hover { background: var(--dark2); }
+    .hr.today { background: rgba(201,169,77,0.06); }
+    .hr-day {
+      font-family: Arial, sans-serif;
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .hr-time {
+      font-family: Arial, sans-serif;
+      font-size: 0.83rem; color: var(--text); text-align: right;
+    }
+    .hr-time.off { color: var(--muted); }
+
+    .walkin-box {
+      border: 1px solid var(--gold);
+      padding: 3rem 2.8rem;
+      background: rgba(201,169,77,0.025);
+      display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .walkin-ico { font-size: 2.2rem; }
+    .walkin-head { font-size: 1.5rem; color: var(--gold); font-weight: 400; }
+    .walkin-txt {
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem; color: var(--muted); line-height: 1.75;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--black); }
+    .reviews-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
+    }
+    .rating-block { display: flex; align-items: center; gap: 1.4rem; }
+    .big-num { font-size: 4.5rem; color: var(--gold); font-weight: 400; line-height: 1; }
+    .stars-row { font-size: 1.3rem; color: var(--gold); letter-spacing: 0.06em; }
+    .cnt {
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.1em;
+    }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .rcard {
+      border: 1px solid var(--border); padding: 2rem;
+      background: var(--dark);
+      transition: border-color 0.3s, transform 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .rcard:hover { border-color: var(--gold); transform: translateY(-5px); }
+    .rcard-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .rname { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .rdate {
+      font-family: Arial, sans-serif;
+      font-size: 0.73rem; color: var(--muted); margin-top: 0.25rem;
+    }
+    .rstars { color: var(--gold); font-size: 0.88rem; }
+    .rtext {
+      font-family: Arial, sans-serif;
+      font-size: 0.87rem; color: var(--muted); line-height: 1.72; font-style: italic;
+    }
+    .gbadge {
+      display: flex; align-items: center; gap: 0.55rem;
+      margin-top: 1.4rem; padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+    .g-circle {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #4285f4;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      color: #fff; font-family: Arial, sans-serif;
+      flex-shrink: 0;
+    }
+    .glabel {
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .reviews-more { text-align: center; margin-top: 3.5rem; }
+
+    /* ── LOCATION ── */
+    #location { background: var(--dark); border-top: 1px solid var(--border); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contacts { display: flex; flex-direction: column; gap: 2rem; margin-top: 0.5rem; }
+    .citem { display: flex; flex-direction: column; gap: 0.4rem; }
+    .clabel {
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .cval {
+      font-family: Arial, sans-serif;
+      font-size: 0.93rem; color: var(--text); line-height: 1.6;
+    }
+    .cval a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+    .cval a:hover { color: var(--gold); }
+    .map-wrap {
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .map-wrap iframe {
+      width: 100%; height: 380px; border: none; display: block;
+      filter: grayscale(100%) invert(88%) contrast(88%);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); border-top: 1px solid var(--border);
+      padding: 2.8rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .f-brand { font-size: 0.82rem; letter-spacing: 0.26em; color: var(--gold); text-transform: uppercase; }
+    .f-copy {
+      font-family: Arial, sans-serif;
+      font-size: 0.73rem; color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      section { padding: 5.5rem 1.6rem; }
+      nav { padding: 1.2rem 1.6rem; }
+      .nav-links { display: none; }
+      .about-grid, .hours-grid, .loc-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-top { flex-direction: column; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      .hero-btns { flex-direction: column; align-items: center; }
+      .price-vip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">Ayaz Barber Shop</div>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#hours">Öffnungszeiten</a></li>
+    <li><a href="#reviews">Bewertungen</a></li>
+    <li><a href="#location">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <p class="hero-pretag">Prenzlauer Berg · Berlin</p>
+  <h1 class="hero-title">Ayaz<em>Barber Shop</em></h1>
+  <p class="hero-sub">Präzision &nbsp;·&nbsp; Stil &nbsp;·&nbsp; Handwerk</p>
+  <div class="hero-btns">
+    <a href="#hours" class="btn btn-gold">Einfach vorbeikommen</a>
+    <a href="#location" class="btn btn-ghost">Adresse &amp; Kontakt</a>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="cue-line"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-strip">
+    <div class="gphoto reveal-left">
+      <img
+        src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGIpoAAxDD8mlQ_45ncypSDxD_-FM-SybtmPdvcjnlR0UpQgJdo_UkjwDSHtSYpY7L1bwFFLRrL9Ir_mc6haZJV6iRdnqR_zmD3h96y6EDjpQdFw2yKLGR5RIHNq6zjZ9Nza89aggZCMKo=w1200-h800"
+        alt="Ayaz Barber Shop Berlin – Innenansicht"
+        loading="lazy"
+      >
+      <span class="gphoto-label">Ayaz Barber Shop · Berlin</span>
+    </div>
+    <div class="gphoto-right reveal-right">
+      <div class="gphoto" style="background:#101010; display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center; padding:2rem;">
+          <div style="font-size:0.65rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); font-family:Arial,sans-serif; margin-bottom:1rem;">Prenzlauer Berg</div>
+          <div style="font-size:1.4rem; color:var(--text); font-weight:400; margin-bottom:0.5rem;">Ayaz Barber Shop</div>
+          <div style="font-size:0.8rem; color:var(--muted); font-family:Arial,sans-serif;">Greifswalder Straße 228<br>10405 Berlin</div>
+        </div>
+      </div>
+      <div class="gphoto" style="background:#080808; display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center; padding:2rem;">
+          <div style="font-size:2.5rem; color:var(--gold); margin-bottom:0.5rem; font-family:Arial,sans-serif;">4.9★</div>
+          <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-family:Arial,sans-serif;">Google Bewertung<br>500+ Rezensionen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-body reveal-left">
+        <p class="tag">Über uns</p>
+        <h2 class="heading">Barbier&shy;handwerk<br>mit Leidenschaft</h2>
+        <div class="rule"></div>
+        <p>Der Ayaz Barber Shop im Herzen von Prenzlauer Berg ist Ihr zuverlässiger Anlaufpunkt für präzise Haarschnitte und klassische Barbier-Dienstleistungen in Berlin.</p>
+        <p>Wir legen höchsten Wert auf Sauberkeit, Genauigkeit und individuelle Betreuung. Jeder Kunde wird mit handwerklichem Geschick und persönlicher Sorgfalt bedient – für ein Ergebnis, das wirklich überzeugt.</p>
+        <p>Kein Termin erforderlich. Kommen Sie einfach vorbei und erleben Sie echtes Barbier-Handwerk.</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal d1">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-lbl">Google Bewertung</div>
+        </div>
+        <div class="stat reveal d2">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl">Zufriedene Kunden bewertet</div>
+        </div>
+        <div class="stat reveal d3">
+          <div class="stat-num">Walk-in</div>
+          <div class="stat-lbl">Kein Termin nötig</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="inner">
+    <p class="tag reveal">Leistungen &amp; Preise</p>
+    <h2 class="heading reveal">Unsere Preisliste</h2>
+    <div class="rule reveal"></div>
+    <div class="price-wrap">
+      <!-- Left column -->
+      <div class="price-col reveal-left">
+        <div class="price-col-head">Haarschnitt &amp; Bart</div>
+        <div class="price-item">
+          <div>
+            <div class="pi-name">Haarschnitt</div>
+            <div class="pi-sub">Klassisch oder modern, auf Ihre Wünsche abgestimmt</div>
+          </div>
+          <div class="pi-price">18 €</div>
+        </div>
+        <div class="price-item">
+          <div>
+            <div class="pi-name">Bart</div>
+            <div class="pi-sub">Trimmen, Rasieren &amp; Formen</div>
+          </div>
+          <div class="pi-price">13 €</div>
+        </div>
+        <div class="price-item">
+          <div>
+            <div class="pi-name">Heißwachs</div>
+            <div class="pi-sub">Professionelle Wachsbehandlung</div>
+          </div>
+          <div class="pi-price">7 €</div>
+        </div>
+        <div class="price-item" style="border-bottom:none;">
+          <div>
+            <div class="pi-name">Kinder bis 12 Jahre</div>
+            <div class="pi-sub">Fürsorgliche Betreuung für die kleinen Gäste</div>
+          </div>
+          <div class="pi-price">13 €</div>
+        </div>
+      </div>
+
+      <!-- Right column placeholder for balance -->
+      <div class="price-col reveal-right" style="align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+        <div class="price-col-head">Zahlung</div>
+        <div style="padding:1.5rem 0; border-bottom:1px solid var(--border);">
+          <div style="font-family:Arial,sans-serif; font-size:0.82rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem;">Wir akzeptieren alle gängigen Zahlungsmethoden – bar, Karte oder kontaktlos.</div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <div class="pay-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Karte
+            </div>
+            <div class="pay-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04l-.08.27zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Apple Pay
+            </div>
+            <div class="pay-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9h.01M6 15h.01M10 12h.01M14 9h.01M14 15h.01M18 12h.01M2 6h20v12H2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Kontaktlos
+            </div>
+            <div class="pay-badge">
+              Barzahlung
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIP full-width -->
+      <div class="price-vip reveal">
+        <div>
+          <div class="vip-label">Unser Highlight</div>
+          <div class="vip-name">VIP Ayaz Paket</div>
+          <div class="vip-desc">Das komplette Rundum-Erlebnis – Haarschnitt, Bartpflege &amp; Styling in einem Premium-Paket</div>
+        </div>
+        <div class="vip-price">55 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="inner">
+    <div class="hours-grid">
+      <div class="reveal-left">
+        <p class="tag">Öffnungszeiten</p>
+        <h2 class="heading">Wann wir für<br>Sie da sind</h2>
+        <div class="rule"></div>
+        <div class="hours-table">
+          <div class="hr" id="row-Mo"><span class="hr-day">Montag</span><span class="hr-time">09:00 – 20:00</span></div>
+          <div class="hr" id="row-Di"><span class="hr-day">Dienstag</span><span class="hr-time">09:00 – 20:00</span></div>
+          <div class="hr" id="row-Mi"><span class="hr-day">Mittwoch</span><span class="hr-time">09:00 – 20:00</span></div>
+          <div class="hr" id="row-Do"><span class="hr-day">Donnerstag</span><span class="hr-time">09:00 – 20:00</span></div>
+          <div class="hr" id="row-Fr"><span class="hr-day">Freitag</span><span class="hr-time">09:00 – 20:00</span></div>
+          <div class="hr" id="row-Sa"><span class="hr-day">Samstag</span><span class="hr-time">09:00 – 19:00</span></div>
+          <div class="hr" id="row-So"><span class="hr-day">Sonntag</span><span class="hr-time off">Geschlossen</span></div>
+        </div>
+      </div>
+      <div class="walkin-box reveal-right">
+        <div class="walkin-ico">🚶‍♂️</div>
+        <div class="walkin-head">Kein Termin nötig</div>
+        <p class="walkin-txt">Einfach vorbeikommen – wir freuen uns auf Sie! Buchen Sie keinen Termin, sondern kommen Sie während unserer Öffnungszeiten einfach vorbei. Wir kümmern uns um Sie.</p>
+        <p class="walkin-txt">Zentral in Prenzlauer Berg gelegen, gut erreichbar mit Straßenbahn(M4) &amp; Bus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="inner">
+    <div class="reviews-top">
+      <div class="reveal-left">
+        <p class="tag">Google Bewertungen</p>
+        <h2 class="heading">Was Kunden sagen</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="rating-block reveal-right">
+        <div class="big-num">4.9</div>
+        <div>
+          <div class="stars-row">★★★★★</div>
+          <div class="cnt">500+ Bewertungen auf Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="rcard reveal d1">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Svetlana B.</div>
+            <div class="rdate">vor 2 Wochen</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Heute war mein Sohn beim Ayaz Barber Shop – und wir sind absolut begeistert! Die Frisur sitzt perfekt, die Atmosphäre war freundlich, und der Service top professionell.
+
+Wir haben in Prenzlauer Berg bereits viele Barbershops ausprobiert, aber dieser übertrifft sie alle an Qualität und Aufmerksamkeit zum Detail.
+
+Wer noch nach einem verlässlichen Barbershop mit fairen Preisen sucht, sollte schnell einen Termin machen. Solche Qualität zu diesem Preisniveau wird man woanders kaum finden!"</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+
+      <div class="rcard reveal d2">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Kane</div>
+            <div class="rdate">vor 6 Monaten</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Der Friseur hat sich Zeit genommen und genau auf meine Wünsche geachtet. Das Ergebnis ist super – genau so, wie ich es mir vorgestellt habe. Freundlicher Service und eine angenehme Atmosphäre. Gerne wieder!"</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+
+      <div class="rcard reveal d3">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Jürgen B.</div>
+            <div class="rdate">vor 8 Monaten</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Erste Klasse. Sehr freundlicher und zuvorkommender Service. Ich war jetzt zweimal dort und Shadi hat mir den besten Haarschnitt im Umkreis von 20 km gegeben. Bin jetzt Stammkunde. 5 STERNE. 1A+++"</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+
+      <div class="rcard reveal d2">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Jonas W.</div>
+            <div class="rdate">vor 2 Monaten</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Bin zufällig vorbeigekommen und direkt reingegangen – beste Entscheidung! Schnell, präzise und kein langer Wartekampf. Einfach reinkommen und los."</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+
+      <div class="rcard reveal d3">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Lukas B.</div>
+            <div class="rdate">vor 5 Wochen</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Top Barbershop! Die Atmosphäre ist angenehm und das Team sehr herzlich. Mein Haarschnitt war exakt das, was ich wollte. Komme definitiv wieder!"</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+
+      <div class="rcard reveal d4">
+        <div class="rcard-top">
+          <div>
+            <div class="rname">Yousef M.</div>
+            <div class="rdate">vor 3 Monaten</div>
+          </div>
+          <div class="rstars">★★★★★</div>
+        </div>
+        <p class="rtext">„Ich bin absolut begeistert! Der Haarschnitt ist jedes Mal perfekt – mein Friseur Ayaz versteht genau, was ich möchte, und setzt es mit viel Können und Präzision um. Man merkt sofort, dass hier echtes Handwerk und Leidenschaft am Werk sind. Vielen Dank für den tollen Service – ich komme immer wieder gerne!"</p>
+        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
+      </div>
+    </div>
+
+    <div class="reviews-more reveal">
+      <a href="https://www.google.com/maps/place/Ayaz+Barber+Shop/@52.5295059,13.4248396,17z" target="_blank" class="btn btn-ghost">Alle Bewertungen auf Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="inner">
+    <div class="loc-grid">
+      <div class="reveal-left">
+        <p class="tag">Kontakt &amp; Anfahrt</p>
+        <h2 class="heading">Finden Sie uns</h2>
+        <div class="rule"></div>
+        <div class="contacts">
+          <div class="citem">
+            <span class="clabel">Adresse</span>
+            <span class="cval">Greifswalder Straße 228<br>10405 Berlin</span>
+          </div>
+          <div class="citem">
+            <span class="clabel">Stadtteil</span>
+            <span class="cval">Prenzlauer Berg</span>
+          </div>
+          <div class="citem">
+            <span class="clabel">Telefon</span>
+            <span class="cval"><a href="tel:+493071068717">+49 30 7106 8717</a></span>
+          </div>
+          <div class="citem">
+            <span class="clabel">Walk-in</span>
+            <span class="cval">Kein Termin erforderlich</span>
+          </div>
+          <div class="citem">
+            <span class="clabel">Öffnungszeiten</span>
+            <span class="cval">Mo – Fr: 09:00 – 20:00<br>Sa: 09:00 – 19:00<br>So: Geschlossen</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal-right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2427.5!2d13.422264699999999!3d52.5295059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84f2bcd7fac7b%3A0x2b6435b2e8aec13e!2sAyaz%20Barber%20Shop!5e0!3m2!1sde!2sde!4v1715000000000!5m2!1sde!2sde"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">Ayaz Barber Shop</div>
+  <div class="f-copy">© 2024 Ayaz Barber Shop · Greifswalder Straße 228, 10405 Berlin</div>
+</footer>
+
+<script>
+  /* Nav scroll effect */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* Intersection Observer for reveal animations */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+    .forEach(el => io.observe(el));
+
+  /* Highlight today's row */
+  const dayMap = [null,'Mo','Di','Mi','Do','Fr','Sa','So'];
+  const idx = new Date().getDay(); // 0=Sun
+  const key = idx === 0 ? 'So' : dayMap[idx];
+  const row = document.getElementById('row-' + key);
+  if (row) row.classList.add('today');
+</script>
+</body>
+</html>
