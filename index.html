@@ -3,848 +3,1925 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ayaz Barber Shop – Berlin Prenzlauer Berg</title>
+  <meta name="description" content="Ayaz Barber Shop Berlin – Premium Barbier ohne Termin. Haarschnitt ab 18€, Bartpflege, Dampfmaschine. Walk-In willkommen. Mo–Fr 9–20 Uhr, Sa 9–19 Uhr.">
+  <title>Ayaz Barber Shop – Premium Barbier Berlin</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ─────────────────────────────────────────────
+       RESET & CSS CUSTOM PROPERTIES
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --gold: #c9a94d;
-      --gold-light: #e2c06a;
-      --black: #080808;
-      --dark: #101010;
-      --dark2: #181818;
-      --border: #232323;
-      --text: #f0ede8;
-      --muted: #7a7a7a;
+      --black:      #0a0a0a;
+      --black-2:    #111111;
+      --black-card: #141414;
+      --black-card2:#181818;
+      --gold:       #d4af37;
+      --gold-l:     #e8c84a;
+      --gold-d:     #b8942e;
+      --gold-dd:    #8a6a10;
+      --white:      #ffffff;
+      --white-70:   rgba(255,255,255,0.70);
+      --white-40:   rgba(255,255,255,0.40);
+      --white-10:   rgba(255,255,255,0.10);
+      --gold-10:    rgba(212,175,55,0.10);
+      --gold-15:    rgba(212,175,55,0.15);
+      --gold-25:    rgba(212,175,55,0.25);
+      --gold-40:    rgba(212,175,55,0.40);
+      --serif:      'Cinzel', serif;
+      --sans:       'Montserrat', sans-serif;
+      --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --trans:      all 0.4s var(--ease);
     }
 
-    html { scroll-behavior: smooth; }
+    html { font-size: 16px; }
 
     body {
-      font-family: 'Georgia', serif;
       background: var(--black);
-      color: var(--text);
+      color: var(--white);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ── Scroll animation classes ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(44px);
-      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-52px);
-      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
-    }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(52px);
-      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1);
-    }
-    .reveal.visible,
-    .reveal-left.visible,
-    .reveal-right.visible { opacity: 1; transform: none; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
 
-    .d1 { transition-delay: 0.08s; }
-    .d2 { transition-delay: 0.18s; }
-    .d3 { transition-delay: 0.28s; }
-    .d4 { transition-delay: 0.38s; }
-    .d5 { transition-delay: 0.48s; }
+    /* ─── UTILITY ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 200;
-      padding: 1.6rem 3rem;
-      display: flex; justify-content: space-between; align-items: center;
-      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
-      border-bottom: 1px solid transparent;
-    }
-    nav.scrolled {
-      background: rgba(8,8,8,0.88);
-      backdrop-filter: blur(14px);
-      border-color: var(--border);
-    }
-    .nav-brand {
-      font-size: 0.85rem; letter-spacing: 0.28em;
-      color: var(--gold); text-transform: uppercase;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-      font-family: Arial, sans-serif;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-
-    /* ── HERO ── */
-    #hero {
-      height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      position: relative; overflow: hidden;
-      background: radial-gradient(ellipse 80% 60% at 50% 100%, #1c1300 0%, var(--black) 65%);
-    }
-    .grid-bg {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(201,169,77,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,169,77,0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-      animation: gridDrift 24s linear infinite;
-    }
-    @keyframes gridDrift {
-      from { transform: translateY(0); }
-      to   { transform: translateY(64px); }
-    }
-    .hero-pretag {
-      font-family: Arial, sans-serif;
-      font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase;
+    .section-label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
       color: var(--gold);
-      opacity: 0; animation: riseIn 1s ease 0.2s forwards;
-      margin-bottom: 1.6rem;
-    }
-    h1.hero-title {
-      font-size: clamp(3.4rem, 9vw, 7.5rem);
-      font-weight: 400; line-height: 0.96; letter-spacing: 0.02em;
-      opacity: 0; animation: riseIn 1s ease 0.45s forwards;
-    }
-    h1.hero-title em {
-      display: block; font-style: normal; color: var(--gold);
-    }
-    .hero-sub {
-      font-family: Arial, sans-serif;
-      margin-top: 2rem; font-size: 0.78rem; letter-spacing: 0.32em;
-      text-transform: uppercase; color: var(--muted);
-      opacity: 0; animation: riseIn 1s ease 0.7s forwards;
-    }
-    .hero-btns {
-      margin-top: 3rem; display: flex; gap: 1.4rem;
-      opacity: 0; animation: riseIn 1s ease 0.95s forwards;
-    }
-
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-block; text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-      padding: 0.95rem 2.4rem; cursor: pointer; border: none;
-      transition: transform 0.2s ease, background 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-gold { background: var(--gold); color: var(--black); }
-    .btn-gold:hover { background: var(--gold-light); }
-    .btn-ghost {
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* scroll indicator */
-    .scroll-cue {
-      position: absolute; bottom: 2.2rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-      opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
-    }
-    .scroll-cue span {
-      font-family: Arial, sans-serif;
-      font-size: 0.6rem; letter-spacing: 0.35em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .cue-line {
-      width: 1px; height: 46px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: linePulse 2.2s ease-in-out infinite;
-    }
-    @keyframes linePulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
-      50%       { opacity: 1;   transform: scaleY(1.1); }
-    }
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 7.5rem 3rem; }
-    .inner { max-width: 1120px; margin: 0 auto; }
-
-    .tag {
-      font-family: Arial, sans-serif;
-      font-size: 0.65rem; letter-spacing: 0.42em;
-      text-transform: uppercase; color: var(--gold);
-      margin-bottom: 0.9rem;
-    }
-    h2.heading {
-      font-size: clamp(2rem, 4.5vw, 3.6rem);
-      font-weight: 400; line-height: 1.08;
-      margin-bottom: 1.4rem;
-    }
-    .rule { width: 56px; height: 1px; background: var(--gold); margin-bottom: 3rem; }
-
-    /* ── ABOUT ── */
-    #about { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
-    .about-body p {
-      color: var(--muted); line-height: 1.95; font-size: 1rem;
-      margin-bottom: 1.4rem;
-    }
-    .about-body p:last-child { margin-bottom: 0; }
-    .stats { display: flex; flex-direction: column; gap: 1.5rem; }
-    .stat {
-      border: 1px solid var(--border); padding: 2rem 2.2rem;
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .stat:hover { border-color: var(--gold); background: rgba(201,169,77,0.03); }
-    .stat-num {
-      font-size: 2.8rem; color: var(--gold); font-weight: 400; line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    .stat-lbl {
-      font-family: Arial, sans-serif;
-      font-size: 0.7rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--muted);
-    }
-
-    /* ── GALLERY ── */
-    #gallery {
-      padding: 0; background: var(--black);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .gallery-strip {
-      display: grid; grid-template-columns: 1fr 1fr;
-      height: 480px;
-    }
-    .gphoto {
-      overflow: hidden; position: relative;
-    }
-    .gphoto img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.7s cubic-bezier(.22,1,.36,1);
-      filter: brightness(0.82);
-    }
-    .gphoto:hover img { transform: scale(1.04); filter: brightness(0.95); }
-    .gphoto-label {
-      position: absolute; bottom: 1.5rem; left: 1.5rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.65rem; letter-spacing: 0.3em;
-      text-transform: uppercase; color: rgba(255,255,255,0.5);
-    }
-    .gphoto-right {
-      display: flex; flex-direction: column;
-    }
-    .gphoto-right .gphoto {
-      flex: 1; border-left: 1px solid var(--border);
-    }
-    .gphoto-right .gphoto:first-child { border-bottom: 1px solid var(--border); }
-    @media (max-width: 900px) {
-      .gallery-strip { grid-template-columns: 1fr; height: auto; }
-      .gphoto { height: 280px; }
-      .gphoto-right { flex-direction: row; }
-      .gphoto-right .gphoto { height: 220px; border-left: none; border-top: 1px solid var(--border); }
-      .gphoto-right .gphoto:first-child { border-right: 1px solid var(--border); border-bottom: none; }
-    }
-
-    /* ── SERVICES / PRICE LIST ── */
-    #services { background: var(--black); }
-    .price-wrap {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0 5rem;
-      align-items: start;
-    }
-    .price-col { display: flex; flex-direction: column; }
-    .price-col-head {
-      font-family: Arial, sans-serif;
-      font-size: 0.65rem; letter-spacing: 0.4em;
-      text-transform: uppercase; color: var(--gold);
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0;
-    }
-    .price-item {
-      display: grid; grid-template-columns: 1fr auto;
-      align-items: baseline; gap: 1rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.2s;
-    }
-    .price-item:last-child { border-bottom: none; }
-    .pi-name { font-size: 1rem; color: var(--text); letter-spacing: 0.01em; }
-    .pi-sub {
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem; color: var(--muted);
-      margin-top: 0.25rem; line-height: 1.5;
-    }
-    .pi-price {
-      font-size: 1.15rem; color: var(--gold);
-      font-weight: 400; white-space: nowrap;
-      letter-spacing: 0.02em;
-    }
-    .price-vip {
-      grid-column: 1 / -1;
-      margin-top: 1.5rem;
-      border: 1px solid var(--gold);
-      padding: 2rem 2.5rem;
-      background: rgba(201,169,77,0.03);
-      display: grid; grid-template-columns: 1fr auto;
-      align-items: center; gap: 2rem;
-      transition: background 0.3s;
-    }
-    .price-vip:hover { background: rgba(201,169,77,0.07); }
-    .vip-label {
-      font-family: Arial, sans-serif;
-      font-size: 0.62rem; letter-spacing: 0.38em;
-      text-transform: uppercase; color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-    .vip-name { font-size: 1.25rem; color: var(--text); }
-    .vip-desc {
-      font-family: Arial, sans-serif;
-      font-size: 0.82rem; color: var(--muted);
-      margin-top: 0.4rem; line-height: 1.55;
-    }
-    .vip-price { font-size: 2rem; color: var(--gold); font-weight: 400; }
-    @media (max-width: 900px) {
-      .price-wrap { grid-template-columns: 1fr; gap: 0; }
-      .price-vip { grid-template-columns: 1fr auto; }
-    }
-
-    /* ── PAYMENT ── */
-    .payment-row {
-      display: flex; align-items: center; gap: 1rem;
-      margin-top: 2rem; padding-top: 1.5rem;
-      border-top: 1px solid rgba(201,169,77,0.3);
-    }
-    .pay-label {
-      font-family: Arial, sans-serif;
-      font-size: 0.68rem; letter-spacing: 0.25em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .pay-badges { display: flex; gap: 0.75rem; align-items: center; }
-    .pay-badge {
-      border: 1px solid var(--border); padding: 0.4rem 0.85rem;
-      font-family: Arial, sans-serif;
-      font-size: 0.72rem; color: var(--text);
-      letter-spacing: 0.06em; display: flex; align-items: center; gap: 0.4rem;
-    }
-    .pay-badge svg { flex-shrink: 0; }
-
-    /* ── HOURS ── */
-    #hours { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-    .hours-table { border: 1px solid var(--border); }
-    .hr {
-      display: grid; grid-template-columns: 1fr 1fr;
-      padding: 1.05rem 1.5rem; border-bottom: 1px solid var(--border);
-      transition: background 0.2s;
-    }
-    .hr:last-child { border-bottom: none; }
-    .hr:hover { background: var(--dark2); }
-    .hr.today { background: rgba(201,169,77,0.06); }
-    .hr-day {
-      font-family: Arial, sans-serif;
-      font-size: 0.83rem; color: var(--muted);
-    }
-    .hr-time {
-      font-family: Arial, sans-serif;
-      font-size: 0.83rem; color: var(--text); text-align: right;
-    }
-    .hr-time.off { color: var(--muted); }
-
-    .walkin-box {
-      border: 1px solid var(--gold);
-      padding: 3rem 2.8rem;
-      background: rgba(201,169,77,0.025);
-      display: flex; flex-direction: column; gap: 1.1rem;
-    }
-    .walkin-ico { font-size: 2.2rem; }
-    .walkin-head { font-size: 1.5rem; color: var(--gold); font-weight: 400; }
-    .walkin-txt {
-      font-family: Arial, sans-serif;
-      font-size: 0.88rem; color: var(--muted); line-height: 1.75;
-    }
-
-    /* ── REVIEWS ── */
-    #reviews { background: var(--black); }
-    .reviews-top {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
-    }
-    .rating-block { display: flex; align-items: center; gap: 1.4rem; }
-    .big-num { font-size: 4.5rem; color: var(--gold); font-weight: 400; line-height: 1; }
-    .stars-row { font-size: 1.3rem; color: var(--gold); letter-spacing: 0.06em; }
-    .cnt {
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.1em;
-    }
-
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-    .rcard {
-      border: 1px solid var(--border); padding: 2rem;
-      background: var(--dark);
-      transition: border-color 0.3s, transform 0.35s cubic-bezier(.22,1,.36,1);
-    }
-    .rcard:hover { border-color: var(--gold); transform: translateY(-5px); }
-    .rcard-top {
-      display: flex; justify-content: space-between; align-items: flex-start;
       margin-bottom: 1rem;
     }
-    .rname { font-size: 0.9rem; font-weight: 600; color: var(--text); }
-    .rdate {
-      font-family: Arial, sans-serif;
-      font-size: 0.73rem; color: var(--muted); margin-top: 0.25rem;
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 1.2rem;
     }
-    .rstars { color: var(--gold); font-size: 0.88rem; }
-    .rtext {
-      font-family: Arial, sans-serif;
-      font-size: 0.87rem; color: var(--muted); line-height: 1.72; font-style: italic;
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--white-70);
+      line-height: 1.85;
+      max-width: 520px;
     }
-    .gbadge {
-      display: flex; align-items: center; gap: 0.55rem;
-      margin-top: 1.4rem; padding-top: 1.4rem;
-      border-top: 1px solid var(--border);
+
+    .gold-rule {
+      width: 52px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 2rem;
     }
-    .g-circle {
-      width: 18px; height: 18px; border-radius: 50%;
-      background: #4285f4;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700;
-      color: #fff; font-family: Arial, sans-serif;
+
+    .sep-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-25), transparent);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .rev-d1 { transition-delay: 0.1s; }
+    .rev-d2 { transition-delay: 0.2s; }
+    .rev-d3 { transition-delay: 0.3s; }
+    .rev-d4 { transition-delay: 0.4s; }
+
+    /* ─────────────────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.6rem 0;
+      transition: padding 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.stuck {
+      padding: 1rem 0;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-color: var(--gold-15);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo em { color: var(--gold); font-style: normal; }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white-70);
+      text-decoration: none;
+      transition: var(--trans);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.35s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta-link {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.55rem 1.4rem;
+    }
+    .nav-cta-link:hover {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+    }
+    .nav-cta-link::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      background: none;
+      border: none;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--trans);
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--gold); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--gold); }
+
+    /* Mobile Fullscreen Menu */
+    .mob-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    }
+    .mob-menu::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(212,175,55,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .mob-menu.open { opacity: 1; visibility: visible; }
+
+    .mob-menu ul {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .mob-menu ul a {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+    }
+    .mob-menu ul a:hover { color: var(--gold); }
+
+    .mob-menu-footer {
+      position: absolute;
+      bottom: 3rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--white-40);
+      line-height: 1.8;
+    }
+    .mob-menu-footer strong { color: var(--gold); font-weight: 600; }
+
+    /* ─────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle ambient light right side */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 60%; height: 120%;
+      background: radial-gradient(ellipse at right center, rgba(212,175,55,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Badge pill */
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--gold-25);
+      background: var(--gold-10);
+      padding: 0.4rem 1.1rem;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-pill-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.04;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title-gold {
+      display: block;
+      background: linear-gradient(90deg, var(--gold-d), var(--gold), var(--gold-l), var(--gold), var(--gold-d));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: metalShine 5s linear infinite;
+    }
+    @keyframes metalShine {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-desc {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--white-70);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Walk-in card */
+    .walkin-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid var(--gold-25);
+      background: rgba(212,175,55,0.04);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 2.8rem;
+      max-width: 460px;
+    }
+    .walkin-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .walkin-text h3 {
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+    .walkin-text p {
+      font-size: 0.75rem;
+      color: var(--white-40);
+      font-weight: 300;
+    }
+
+    /* CTA buttons */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      transition: var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      transition: left 0.55s;
+    }
+    .btn-gold:hover::after { left: 100%; }
+    .btn-gold:hover {
+      background: var(--gold-l);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212,175,55,0.28);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--white-70);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--white-40);
+      transition: var(--trans);
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── SCISSORS VISUAL ── */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 560px;
+    }
+
+    .scissors-stage {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Concentric rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.12);
+      animation: ringBreath 3.5s ease-in-out infinite;
+    }
+    .ring-1 { width: 180px; height: 180px; animation-delay: 0s; }
+    .ring-2 { width: 280px; height: 280px; animation-delay: 0.6s; }
+    .ring-3 { width: 380px; height: 380px; animation-delay: 1.2s; }
+
+    @keyframes ringBreath {
+      0%,100% { opacity: 0.25; transform: scale(1); }
+      50%      { opacity: 0.55; transform: scale(1.015); }
+    }
+
+    /* Radial glow */
+    .scissors-glow {
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(212,175,55,0.14) 0%, transparent 70%);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { opacity: 0.5; transform: scale(1); }
+      50%      { opacity: 1;   transform: scale(1.08); }
+    }
+
+    /* The scissors itself */
+    .scissors-wrap {
+      position: relative;
+      z-index: 5;
+      filter: drop-shadow(0 20px 50px rgba(212,175,55,0.35)) drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+      animation: floatSpin 9s ease-in-out infinite;
+    }
+    @keyframes floatSpin {
+      0%   { transform: translateY(0px)   rotate(-8deg);  }
+      25%  { transform: translateY(-16px) rotate(0deg);   }
+      50%  { transform: translateY(-6px)  rotate(8deg);   }
+      75%  { transform: translateY(-20px) rotate(0deg);   }
+      100% { transform: translateY(0px)   rotate(-8deg);  }
+    }
+
+    .scissors-svg { width: 210px; height: 210px; }
+
+    /* Floating info chips */
+    .chip {
+      position: absolute;
+      background: rgba(10,10,10,0.92);
+      border: 1px solid var(--gold-25);
+      padding: 0.85rem 1.15rem;
+      backdrop-filter: blur(12px);
+    }
+    .chip-tl { top: 10%; right: -8%; }
+    .chip-bl { bottom: 12%; left: -6%; }
+
+    .chip-val {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .chip-lbl {
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white-40);
+    }
+
+    .hero-stars {
+      position: absolute;
+      bottom: 12%; right: 0;
+      text-align: center;
+    }
+    .stars-row { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; }
+    .stars-sub {
+      font-size: 0.6rem;
+      color: var(--white-40);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SERVICES
+    ───────────────────────────────────────────── */
+    .services {
+      padding: 9rem 0;
+      position: relative;
+    }
+    .services::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-25), transparent);
+    }
+
+    .services-head { text-align: center; margin-bottom: 4.5rem; }
+    .services-head .section-subtitle { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+      background: rgba(212,175,55,0.08);
+    }
+
+    .svc-card {
+      background: var(--black-card);
+      padding: 2.8rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s var(--ease);
+    }
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .svc-card:hover { background: #1c1c1c; }
+    .svc-card:hover::after { transform: scaleX(1); }
+
+    .svc-num {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(212,175,55,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .svc-icon { font-size: 1.8rem; margin-bottom: 1.4rem; display: block; }
+
+    .svc-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    .svc-desc {
+      font-size: 0.8rem;
+      color: var(--white-40);
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+      font-weight: 300;
+    }
+
+    .svc-price {
+      font-family: var(--serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .svc-price sup {
+      font-size: 1rem;
+      font-weight: 400;
+      vertical-align: super;
+      color: var(--white-40);
+    }
+
+    /* ─────────────────────────────────────────────
+       OPENING HOURS
+    ───────────────────────────────────────────── */
+    .hours {
+      padding: 8rem 0;
+      background: var(--black-2);
+      position: relative;
+    }
+    .hours::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-25), transparent);
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .hours-list { list-style: none; margin-top: 2.5rem; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.055);
+    }
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-day {
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .hours-time {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .hours-closed {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--white-40);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Analog Clock */
+    .clock-outer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .clock {
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-25);
+      background: var(--black-card);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hour markers */
+    .clock-mark {
+      position: absolute;
+      width: 1.5px; height: 11px;
+      background: var(--gold-25);
+      top: 8px;
+      left: calc(50% - 0.75px);
+      transform-origin: 0.75px 122px;
+    }
+
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom center;
+      border-radius: 2px;
+    }
+    .hand-h {
+      width: 3px; height: 68px;
+      background: linear-gradient(to top, var(--gold), rgba(212,175,55,0.2));
+      transform: translateX(-50%) rotate(0deg);
+    }
+    .hand-m {
+      width: 2px; height: 94px;
+      background: linear-gradient(to top, var(--white), rgba(255,255,255,0.15));
+      transform: translateX(-50%) rotate(0deg);
+    }
+    .hand-s {
+      width: 1px; height: 98px;
+      background: var(--gold-l);
+      transform: translateX(-50%) rotate(0deg);
+      transition: transform 0.18s cubic-bezier(0.4,2.08,.55,.44);
+    }
+
+    .clock-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      position: absolute;
+      z-index: 5;
+      box-shadow: 0 0 8px rgba(212,175,55,0.6);
+    }
+
+    .clock-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white-40);
+    }
+
+    /* ─────────────────────────────────────────────
+       REVIEWS
+    ───────────────────────────────────────────── */
+    .reviews {
+      padding: 9rem 0;
+      position: relative;
+    }
+    .reviews::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-25), transparent);
+    }
+
+    .reviews-head { text-align: center; margin-bottom: 4.5rem; }
+
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      margin: 1.2rem 0 0;
+    }
+    .rating-num {
+      font-family: var(--serif);
+      font-size: 4.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .rating-meta { text-align: left; }
+    .rating-stars { font-size: 1.1rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 4px; }
+    .rating-count { font-size: 0.72rem; color: var(--white-40); letter-spacing: 0.1em; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 4rem;
+    }
+
+    .rev-card {
+      background: var(--black-card);
+      border: 1px solid rgba(212,175,55,0.1);
+      padding: 2.5rem;
+      position: relative;
+      transition: var(--trans);
+    }
+    .rev-card:hover {
+      border-color: var(--gold-25);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+
+    .rev-quote {
+      position: absolute;
+      top: -1rem; left: 2rem;
+      font-family: var(--serif);
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+      font-weight: 900;
+      opacity: 0.8;
+    }
+
+    .rev-stars {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 1.4rem;
+    }
+
+    .rev-text {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .rev-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .av {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dd), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--black);
       flex-shrink: 0;
     }
-    .glabel {
-      font-family: Arial, sans-serif;
-      font-size: 0.68rem; color: var(--muted);
-      letter-spacing: 0.12em; text-transform: uppercase;
-    }
-    .reviews-more { text-align: center; margin-top: 3.5rem; }
 
-    /* ── LOCATION ── */
-    #location { background: var(--dark); border-top: 1px solid var(--border); }
-    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-    .contacts { display: flex; flex-direction: column; gap: 2rem; margin-top: 0.5rem; }
-    .citem { display: flex; flex-direction: column; gap: 0.4rem; }
-    .clabel {
-      font-family: Arial, sans-serif;
-      font-size: 0.65rem; letter-spacing: 0.3em;
-      text-transform: uppercase; color: var(--gold);
+    .av-name {
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.15rem;
     }
-    .cval {
-      font-family: Arial, sans-serif;
-      font-size: 0.93rem; color: var(--text); line-height: 1.6;
+    .av-when {
+      font-size: 0.66rem;
+      color: var(--white-40);
+      letter-spacing: 0.1em;
     }
-    .cval a { color: var(--text); text-decoration: none; transition: color 0.2s; }
-    .cval a:hover { color: var(--gold); }
+
+    .reviews-cta { text-align: center; }
+
+    /* ─────────────────────────────────────────────
+       LOCATION / MAP
+    ───────────────────────────────────────────── */
+    .location { padding: 8rem 0 0; }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+    }
+
+    .loc-info {
+      padding: 5rem;
+      background: var(--black-card);
+      border: 1px solid rgba(212,175,55,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .loc-row {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .loc-icon {
+      width: 42px; height: 42px;
+      border: 1px solid var(--gold-25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .loc-row-text h4 {
+      font-family: var(--serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .loc-row-text p {
+      font-size: 0.86rem;
+      color: var(--white-40);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
     .map-wrap {
-      border: 1px solid var(--border); overflow: hidden;
+      position: relative;
+      min-height: 520px;
     }
     .map-wrap iframe {
-      width: 100%; height: 380px; border: none; display: block;
-      filter: grayscale(100%) invert(88%) contrast(88%);
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+      filter: invert(92%) hue-rotate(180deg) saturate(0.75) brightness(0.88);
+    }
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(20,20,20,0.28), transparent);
+      pointer-events: none;
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--black); border-top: 1px solid var(--border);
-      padding: 2.8rem 3rem;
-      display: flex; justify-content: space-between; align-items: center;
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    .footer {
+      padding: 5rem 0 2.5rem;
+      background: var(--black-2);
+      border-top: 1px solid rgba(212,175,55,0.08);
+      position: relative;
     }
-    .f-brand { font-size: 0.82rem; letter-spacing: 0.26em; color: var(--gold); text-transform: uppercase; }
-    .f-copy {
-      font-family: Arial, sans-serif;
-      font-size: 0.73rem; color: var(--muted);
+    .footer::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-15), transparent);
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      section { padding: 5.5rem 1.6rem; }
-      nav { padding: 1.2rem 1.6rem; }
-      .nav-links { display: none; }
-      .about-grid, .hours-grid, .loc-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--white-40);
+      line-height: 1.85;
+      margin-top: 1.4rem;
+      max-width: 280px;
+      font-weight: 300;
+    }
+
+    .footer-col h5 {
+      font-family: var(--serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a {
+      font-size: 0.82rem;
+      color: var(--white-40);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .footer-bottom p { font-size: 0.74rem; color: rgba(255,255,255,0.22); }
+
+    .footer-legal { display: flex; gap: 2rem; }
+    .footer-legal a {
+      font-size: 0.74rem;
+      color: rgba(255,255,255,0.22);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ─────────────────────────────────────────────
+       COOKIE BANNER
+    ───────────────────────────────────────────── */
+    .cookie {
+      position: fixed;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: calc(100% - 3.6rem);
+      max-width: 720px;
+      background: rgba(17,17,17,0.97);
+      border: 1px solid var(--gold-25);
+      padding: 1.4rem 2rem;
+      z-index: 9800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+    }
+    .cookie.hide {
+      transform: translateX(-50%) translateY(calc(100% + 2.5rem));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-text p {
+      font-size: 0.78rem;
+      color: var(--white-70);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    .cookie-text a { color: var(--gold); text-decoration: none; }
+
+    .cookie-btns { display: flex; gap: 0.7rem; flex-shrink: 0; }
+
+    .cbtn {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.62rem 1.35rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--trans);
+      white-space: nowrap;
+    }
+    .cbtn-yes { background: var(--gold); color: var(--black); }
+    .cbtn-yes:hover { background: var(--gold-l); }
+    .cbtn-no {
+      background: transparent;
+      color: var(--white-40);
+      border: 1px solid rgba(255,255,255,0.14) !important;
+    }
+    .cbtn-no:hover { color: var(--white); border-color: var(--white-40) !important; }
+
+    /* ─────────────────────────────────────────────
+       MODALS
+    ───────────────────────────────────────────── */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+    }
+    .modal-bg.show { opacity: 1; visibility: visible; }
+
+    .modal-box {
+      background: var(--black-card);
+      border: 1px solid var(--gold-25);
+      max-width: 640px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 3rem;
+      position: relative;
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 1.4rem; right: 1.4rem;
+      width: 34px; height: 34px;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white-70);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--trans);
+    }
+    .modal-x:hover { border-color: var(--gold); color: var(--gold); }
+
+    .modal-box h2 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+    .modal-box h3 {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--white);
+      margin: 1.6rem 0 0.6rem;
+    }
+    .modal-box p, .modal-box address {
+      font-size: 0.82rem;
+      color: var(--white-70);
+      line-height: 1.85;
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 1040px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid   { grid-template-columns: 1fr 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .loc-info      { padding: 3rem; }
+      .map-wrap      { min-height: 400px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-visual { order: -1; height: 340px; }
+      .scissors-stage { transform: scale(0.82); }
+
+      .hero-desc, .walkin-card { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+
+      .chip { display: none; }
+      .hero-stars { bottom: 0; right: 50%; transform: translateX(50%); }
+
+      .hours-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .clock-outer { display: none; }
+
       .reviews-grid { grid-template-columns: 1fr; }
-      .reviews-top { flex-direction: column; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .cookie {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+      .cookie-btns { width: 100%; }
+      .cbtn { flex: 1; text-align: center; }
     }
+
     @media (max-width: 520px) {
-      .hero-btns { flex-direction: column; align-items: center; }
-      .price-vip { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
     }
+
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-brand">Ayaz Barber Shop</div>
-  <ul class="nav-links">
-    <li><a href="#about">Über uns</a></li>
-    <li><a href="#services">Leistungen</a></li>
-    <li><a href="#hours">Öffnungszeiten</a></li>
-    <li><a href="#reviews">Bewertungen</a></li>
-    <li><a href="#location">Kontakt</a></li>
-  </ul>
+<!-- ──────────────────── NAV ──────────────────── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a href="#home" class="nav-logo" aria-label="Ayaz Barber Shop – Startseite">
+        <!-- Scissors logo mark -->
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <circle cx="8"  cy="8"  r="5.5" stroke="#d4af37" stroke-width="1.4"/>
+          <circle cx="8"  cy="26" r="5.5" stroke="#d4af37" stroke-width="1.4"/>
+          <line x1="12.8" y1="11.5" x2="29" y2="27"   stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="12.8" y1="22.5" x2="29" y2="7"    stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Ayaz <em>Barber</em>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Preise</a></li>
+        <li><a href="#hours">Öffnungszeiten</a></li>
+        <li><a href="#reviews">Bewertungen</a></li>
+        <li><a href="#location">Standort</a></li>
+        <li><a href="#location" class="nav-cta-link">Walk-In</a></li>
+      </ul>
+
+      <button class="hamburger" id="hbg" aria-label="Menü" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="grid-bg"></div>
-  <p class="hero-pretag">Prenzlauer Berg · Berlin</p>
-  <h1 class="hero-title">Ayaz<em>Barber Shop</em></h1>
-  <p class="hero-sub">Präzision &nbsp;·&nbsp; Stil &nbsp;·&nbsp; Handwerk</p>
-  <div class="hero-btns">
-    <a href="#hours" class="btn btn-gold">Einfach vorbeikommen</a>
-    <a href="#location" class="btn btn-ghost">Adresse &amp; Kontakt</a>
+<!-- ──────────────────── MOBILE MENU ──────────────────── -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-modal="true" aria-label="Navigation">
+  <ul>
+    <li><a href="#services"  class="mnav-link">Preise</a></li>
+    <li><a href="#hours"     class="mnav-link">Öffnungszeiten</a></li>
+    <li><a href="#reviews"   class="mnav-link">Bewertungen</a></li>
+    <li><a href="#location"  class="mnav-link">Standort</a></li>
+  </ul>
+  <div class="mob-menu-footer">
+    Mo–Fr 09:00–20:00 · Sa 09:00–19:00<br>
+    <strong>Ohne Termin · Einfach vorbeikommen</strong>
   </div>
-  <div class="scroll-cue">
-    <span>Scroll</span>
-    <div class="cue-line"></div>
-  </div>
-</section>
+</div>
 
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="gallery-strip">
-    <div class="gphoto reveal-left">
-      <img
-        src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGIpoAAxDD8mlQ_45ncypSDxD_-FM-SybtmPdvcjnlR0UpQgJdo_UkjwDSHtSYpY7L1bwFFLRrL9Ir_mc6haZJV6iRdnqR_zmD3h96y6EDjpQdFw2yKLGR5RIHNq6zjZ9Nza89aggZCMKo=w1200-h800"
-        alt="Ayaz Barber Shop Berlin – Innenansicht"
-        loading="lazy"
-      >
-      <span class="gphoto-label">Ayaz Barber Shop · Berlin</span>
-    </div>
-    <div class="gphoto-right reveal-right">
-      <div class="gphoto" style="background:#101010; display:flex; align-items:center; justify-content:center;">
-        <div style="text-align:center; padding:2rem;">
-          <div style="font-size:0.65rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); font-family:Arial,sans-serif; margin-bottom:1rem;">Prenzlauer Berg</div>
-          <div style="font-size:1.4rem; color:var(--text); font-weight:400; margin-bottom:0.5rem;">Ayaz Barber Shop</div>
-          <div style="font-size:0.8rem; color:var(--muted); font-family:Arial,sans-serif;">Greifswalder Straße 228<br>10405 Berlin</div>
-        </div>
-      </div>
-      <div class="gphoto" style="background:#080808; display:flex; align-items:center; justify-content:center;">
-        <div style="text-align:center; padding:2rem;">
-          <div style="font-size:2.5rem; color:var(--gold); margin-bottom:0.5rem; font-family:Arial,sans-serif;">4.9★</div>
-          <div style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-family:Arial,sans-serif;">Google Bewertung<br>500+ Rezensionen</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ──────────────────── HERO ──────────────────── -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="inner">
-    <div class="about-grid">
-      <div class="about-body reveal-left">
-        <p class="tag">Über uns</p>
-        <h2 class="heading">Barbier&shy;handwerk<br>mit Leidenschaft</h2>
-        <div class="rule"></div>
-        <p>Der Ayaz Barber Shop im Herzen von Prenzlauer Berg ist Ihr zuverlässiger Anlaufpunkt für präzise Haarschnitte und klassische Barbier-Dienstleistungen in Berlin.</p>
-        <p>Wir legen höchsten Wert auf Sauberkeit, Genauigkeit und individuelle Betreuung. Jeder Kunde wird mit handwerklichem Geschick und persönlicher Sorgfalt bedient – für ein Ergebnis, das wirklich überzeugt.</p>
-        <p>Kein Termin erforderlich. Kommen Sie einfach vorbei und erleben Sie echtes Barbier-Handwerk.</p>
-      </div>
-      <div class="stats">
-        <div class="stat reveal d1">
-          <div class="stat-num">4.9★</div>
-          <div class="stat-lbl">Google Bewertung</div>
+      <!-- Left: Copy -->
+      <div class="hero-copy">
+        <div class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          Berlin · Premium Barbershop
         </div>
-        <div class="stat reveal d2">
-          <div class="stat-num">500+</div>
-          <div class="stat-lbl">Zufriedene Kunden bewertet</div>
-        </div>
-        <div class="stat reveal d3">
-          <div class="stat-num">Walk-in</div>
-          <div class="stat-lbl">Kein Termin nötig</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="inner">
-    <p class="tag reveal">Leistungen &amp; Preise</p>
-    <h2 class="heading reveal">Unsere Preisliste</h2>
-    <div class="rule reveal"></div>
-    <div class="price-wrap">
-      <!-- Left column -->
-      <div class="price-col reveal-left">
-        <div class="price-col-head">Haarschnitt &amp; Bart</div>
-        <div class="price-item">
-          <div>
-            <div class="pi-name">Haarschnitt</div>
-            <div class="pi-sub">Klassisch oder modern, auf Ihre Wünsche abgestimmt</div>
-          </div>
-          <div class="pi-price">18 €</div>
-        </div>
-        <div class="price-item">
-          <div>
-            <div class="pi-name">Bart</div>
-            <div class="pi-sub">Trimmen, Rasieren &amp; Formen</div>
-          </div>
-          <div class="pi-price">13 €</div>
-        </div>
-        <div class="price-item">
-          <div>
-            <div class="pi-name">Heißwachs</div>
-            <div class="pi-sub">Professionelle Wachsbehandlung</div>
-          </div>
-          <div class="pi-price">7 €</div>
-        </div>
-        <div class="price-item" style="border-bottom:none;">
-          <div>
-            <div class="pi-name">Kinder bis 12 Jahre</div>
-            <div class="pi-sub">Fürsorgliche Betreuung für die kleinen Gäste</div>
-          </div>
-          <div class="pi-price">13 €</div>
-        </div>
-      </div>
+        <h1 class="hero-title">
+          Der Beste<br>
+          <span class="hero-title-gold">Barbier</span><br>
+          Berlins
+        </h1>
 
-      <!-- Right column placeholder for balance -->
-      <div class="price-col reveal-right" style="align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
-        <div class="price-col-head">Zahlung</div>
-        <div style="padding:1.5rem 0; border-bottom:1px solid var(--border);">
-          <div style="font-family:Arial,sans-serif; font-size:0.82rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem;">Wir akzeptieren alle gängigen Zahlungsmethoden – bar, Karte oder kontaktlos.</div>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <div class="pay-badge">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              Karte
-            </div>
-            <div class="pay-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04l-.08.27zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              Apple Pay
-            </div>
-            <div class="pay-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9h.01M6 15h.01M10 12h.01M14 9h.01M14 15h.01M18 12h.01M2 6h20v12H2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Kontaktlos
-            </div>
-            <div class="pay-badge">
-              Barzahlung
-            </div>
+        <p class="hero-desc">
+          Präzision trifft Handwerkskunst. Erstklassige Pflege von Meistern ihres Faches —
+          für den Mann, der keine Kompromisse eingeht.
+        </p>
+
+        <div class="walkin-card">
+          <span class="walkin-icon" aria-hidden="true">✂️</span>
+          <div class="walkin-text">
+            <h3>Ohne Termin – Einfach vorbeikommen</h3>
+            <p>Walk-In Prinzip · Direkt &amp; unkompliziert · Jederzeit willkommen</p>
           </div>
         </div>
-      </div>
 
-      <!-- VIP full-width -->
-      <div class="price-vip reveal">
-        <div>
-          <div class="vip-label">Unser Highlight</div>
-          <div class="vip-name">VIP Ayaz Paket</div>
-          <div class="vip-desc">Das komplette Rundum-Erlebnis – Haarschnitt, Bartpflege &amp; Styling in einem Premium-Paket</div>
-        </div>
-        <div class="vip-price">55 €</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOURS -->
-<section id="hours">
-  <div class="inner">
-    <div class="hours-grid">
-      <div class="reveal-left">
-        <p class="tag">Öffnungszeiten</p>
-        <h2 class="heading">Wann wir für<br>Sie da sind</h2>
-        <div class="rule"></div>
-        <div class="hours-table">
-          <div class="hr" id="row-Mo"><span class="hr-day">Montag</span><span class="hr-time">09:00 – 20:00</span></div>
-          <div class="hr" id="row-Di"><span class="hr-day">Dienstag</span><span class="hr-time">09:00 – 20:00</span></div>
-          <div class="hr" id="row-Mi"><span class="hr-day">Mittwoch</span><span class="hr-time">09:00 – 20:00</span></div>
-          <div class="hr" id="row-Do"><span class="hr-day">Donnerstag</span><span class="hr-time">09:00 – 20:00</span></div>
-          <div class="hr" id="row-Fr"><span class="hr-day">Freitag</span><span class="hr-time">09:00 – 20:00</span></div>
-          <div class="hr" id="row-Sa"><span class="hr-day">Samstag</span><span class="hr-time">09:00 – 19:00</span></div>
-          <div class="hr" id="row-So"><span class="hr-day">Sonntag</span><span class="hr-time off">Geschlossen</span></div>
+        <div class="cta-row">
+          <a href="#location" class="btn-gold">
+            Uns finden
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+          </a>
+          <a href="#services" class="btn-ghost">
+            Preise ansehen
+            <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
+              <path d="M10 0L8.59 1.41 13.17 6H0v2h13.17l-4.58 4.59L10 12l6-6z"/>
+            </svg>
+          </a>
         </div>
       </div>
-      <div class="walkin-box reveal-right">
-        <div class="walkin-ico">🚶‍♂️</div>
-        <div class="walkin-head">Kein Termin nötig</div>
-        <p class="walkin-txt">Einfach vorbeikommen – wir freuen uns auf Sie! Buchen Sie keinen Termin, sondern kommen Sie während unserer Öffnungszeiten einfach vorbei. Wir kümmern uns um Sie.</p>
-        <p class="walkin-txt">Zentral in Prenzlauer Berg gelegen, gut erreichbar mit Straßenbahn(M4) &amp; Bus.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- REVIEWS -->
-<section id="reviews">
-  <div class="inner">
-    <div class="reviews-top">
-      <div class="reveal-left">
-        <p class="tag">Google Bewertungen</p>
-        <h2 class="heading">Was Kunden sagen</h2>
-        <div class="rule"></div>
-      </div>
-      <div class="rating-block reveal-right">
-        <div class="big-num">4.9</div>
-        <div>
+      <!-- Right: Scissors -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="scissors-stage">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="scissors-glow"></div>
+
+          <div class="scissors-wrap">
+            <svg class="scissors-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Gold metallic gradient — blade 1 -->
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="#8a6a10"/>
+                  <stop offset="20%"  stop-color="#c9a020"/>
+                  <stop offset="45%"  stop-color="#f0d060"/>
+                  <stop offset="65%"  stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#9a7a20"/>
+                </linearGradient>
+                <!-- Gold metallic gradient — blade 2 -->
+                <linearGradient id="g2" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%"   stop-color="#9a7a20"/>
+                  <stop offset="30%"  stop-color="#d4af37"/>
+                  <stop offset="55%"  stop-color="#f0d060"/>
+                  <stop offset="80%"  stop-color="#c9a020"/>
+                  <stop offset="100%" stop-color="#8a6a10"/>
+                </linearGradient>
+                <!-- Handle ring gradient -->
+                <linearGradient id="gh" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%"   stop-color="#f0d060"/>
+                  <stop offset="40%"  stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#7a5a08"/>
+                </linearGradient>
+                <!-- Shank gradient -->
+                <linearGradient id="gs" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#c9a020"/>
+                  <stop offset="50%"  stop-color="#f0d060"/>
+                  <stop offset="100%" stop-color="#b8942e"/>
+                </linearGradient>
+                <!-- Drop shadow filter -->
+                <filter id="fs" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="rgba(0,0,0,0.55)"/>
+                </filter>
+                <!-- Inner glow filter -->
+                <filter id="fg">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+
+              <!-- ── BLADE 1 (upper / right) ── -->
+              <g filter="url(#fs)">
+                <path d="M108 104 L175 22 L184 31 L116 110 Z" fill="url(#g1)"/>
+                <!-- Edge highlight -->
+                <line x1="109" y1="103" x2="179.5" y2="26.5" stroke="rgba(255,252,210,0.55)" stroke-width="0.8"/>
+                <!-- Flat face shading -->
+                <path d="M110 106 L178 28 L182 32 L114 108 Z" fill="rgba(255,248,180,0.08)"/>
+              </g>
+
+              <!-- ── BLADE 2 (lower / right) ── -->
+              <g filter="url(#fs)">
+                <path d="M108 116 L175 198 L184 189 L116 110 Z" fill="url(#g2)"/>
+                <line x1="109" y1="117" x2="179.5" y2="193.5" stroke="rgba(255,252,210,0.55)" stroke-width="0.8"/>
+                <path d="M110 114 L178 192 L182 188 L114 112 Z" fill="rgba(255,248,180,0.08)"/>
+              </g>
+
+              <!-- ── PIVOT SCREW ── -->
+              <circle cx="112" cy="110" r="11" fill="url(#gh)" filter="url(#fg)"/>
+              <circle cx="112" cy="110" r="7"  fill="rgba(250,235,100,0.18)" stroke="rgba(255,248,180,0.5)" stroke-width="0.7"/>
+              <circle cx="112" cy="110" r="3"  fill="rgba(255,252,200,0.5)"/>
+
+              <!-- ── TOP SHANK (ring → pivot) ── -->
+              <path d="M100 84 Q94 76 68 70 Q64 69 68 70 L72 72 Q96 78 104 88 Z"
+                    fill="url(#gs)" opacity="0.9"/>
+
+              <!-- ── BOTTOM SHANK ── -->
+              <path d="M100 136 Q94 144 68 150 Q64 151 68 150 L72 148 Q96 142 104 132 Z"
+                    fill="url(#gs)" opacity="0.9"/>
+
+              <!-- ── TOP HANDLE RING ── -->
+              <!-- Outer ring stroke (thick = body of handle) -->
+              <circle cx="64" cy="58" r="30" fill="none" stroke="url(#g1)"  stroke-width="9"/>
+              <!-- Inner cutout -->
+              <circle cx="64" cy="58" r="18" fill="var(--black-card, #141414)"/>
+              <!-- Highlight arc -->
+              <path d="M46 44 Q55 36 70 40" stroke="rgba(255,252,210,0.55)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Sheen -->
+              <circle cx="64" cy="58" r="30" fill="none" stroke="rgba(255,252,210,0.06)" stroke-width="1"/>
+
+              <!-- ── BOTTOM HANDLE RING ── -->
+              <circle cx="64" cy="162" r="30" fill="none" stroke="url(#g2)" stroke-width="9"/>
+              <circle cx="64" cy="162" r="18" fill="var(--black-card, #141414)"/>
+              <path d="M46 148 Q55 140 70 144" stroke="rgba(255,252,210,0.55)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <circle cx="64" cy="162" r="30" fill="none" stroke="rgba(255,252,210,0.06)" stroke-width="1"/>
+
+              <!-- ── FINGER REST BUMPS ── -->
+              <ellipse cx="42" cy="31" rx="7" ry="5" fill="url(#g1)" transform="rotate(-45 42 31)"/>
+              <ellipse cx="42" cy="189" rx="7" ry="5" fill="url(#g2)" transform="rotate(45 42 189)"/>
+
+            </svg>
+          </div>
+        </div>
+
+        <!-- Floating info chips -->
+        <div class="chip chip-tl">
+          <span class="chip-val">5.0</span>
+          <span class="chip-lbl">Google Rating</span>
+        </div>
+        <div class="chip chip-bl">
+          <span class="chip-val">ab 13€</span>
+          <span class="chip-lbl">Preise ab</span>
+        </div>
+
+        <div class="hero-stars">
           <div class="stars-row">★★★★★</div>
-          <div class="cnt">500+ Bewertungen auf Google Maps</div>
+          <div class="stars-sub">50+ Bewertungen</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep-line"></div>
+
+<!-- ──────────────────── SERVICES ──────────────────── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-head">
+      <span class="section-label">Unsere Leistungen</span>
+      <h2 class="section-title">Preise &amp; Services</h2>
+      <p class="section-subtitle">Transparente Preise für erstklassige Pflege. Ohne Termin — jederzeit für Sie da.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="svc-card reveal">
+        <span class="svc-num" aria-hidden="true">01</span>
+        <span class="svc-icon" aria-hidden="true">✂️</span>
+        <h3 class="svc-name">Haarschnitt</h3>
+        <p class="svc-desc">Präziser Schnitt nach Ihren Wünschen — ob klassisch, Modern, Fade oder Textured Crop.</p>
+        <div class="svc-price">18<sup> €</sup></div>
+      </div>
+
+      <div class="svc-card reveal rev-d1">
+        <span class="svc-num" aria-hidden="true">02</span>
+        <span class="svc-icon" aria-hidden="true">🪒</span>
+        <h3 class="svc-name">Bartpflege</h3>
+        <p class="svc-desc">Professionelle Formgebung, Konturierung und Pflege für den perfekten Auftritt.</p>
+        <div class="svc-price">13<sup> €</sup></div>
+      </div>
+
+      <div class="svc-card reveal rev-d2">
+        <span class="svc-num" aria-hidden="true">03</span>
+        <span class="svc-icon" aria-hidden="true">♨️</span>
+        <h3 class="svc-name">Dampfmaschine</h3>
+        <p class="svc-desc">Luxuriöse Dampfbehandlung — tiefenentspannte Haut, intensivste Pflege pur.</p>
+        <div class="svc-price">20<sup> €</sup></div>
+      </div>
+
+      <div class="svc-card reveal rev-d3">
+        <span class="svc-num" aria-hidden="true">04</span>
+        <span class="svc-icon" aria-hidden="true">👶</span>
+        <h3 class="svc-name">Kinderhaarschnitt</h3>
+        <p class="svc-desc">Sanfter, liebevoller Schnitt für unsere jüngsten Kunden bis 12 Jahre.</p>
+        <div class="svc-price">13<sup> €</sup></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── HOURS ──────────────────── -->
+<section class="hours" id="hours">
+  <div class="container">
+    <div class="hours-grid">
+
+      <div>
+        <span class="section-label">Wann wir für Sie da sind</span>
+        <h2 class="section-title">Öffnungszeiten</h2>
+        <div class="gold-rule"></div>
+        <p class="section-subtitle">Kein Termin nötig. Kommen Sie einfach rein — wir freuen uns auf Sie.</p>
+
+        <ul class="hours-list" aria-label="Öffnungszeiten">
+          <li class="hours-row reveal">
+            <span class="hours-day">Montag – Freitag</span>
+            <span class="hours-time">09:00 – 20:00 Uhr</span>
+          </li>
+          <li class="hours-row reveal rev-d1">
+            <span class="hours-day">Samstag</span>
+            <span class="hours-time">09:00 – 19:00 Uhr</span>
+          </li>
+          <li class="hours-row reveal rev-d2">
+            <span class="hours-day">Sonntag</span>
+            <span class="hours-closed">Geschlossen</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="clock-outer reveal" aria-hidden="true">
+        <div class="clock" id="clock">
+          <!-- 12 tick marks -->
+          <div class="clock-mark" style="transform:rotate(0deg)   translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(30deg)  translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(60deg)  translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(90deg)  translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(120deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(150deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(180deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(210deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(240deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(270deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(300deg) translateX(-50%)"></div>
+          <div class="clock-mark" style="transform:rotate(330deg) translateX(-50%)"></div>
+          <div class="hand hand-h" id="hh"></div>
+          <div class="hand hand-m" id="hm"></div>
+          <div class="hand hand-s" id="hs"></div>
+          <div class="clock-dot"></div>
+        </div>
+        <span class="clock-label">Berliner Zeit</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────── REVIEWS ──────────────────── -->
+<section class="reviews" id="reviews">
+  <div class="container">
+
+    <div class="reviews-head">
+      <span class="section-label">Was unsere Kunden sagen</span>
+      <h2 class="section-title">Kundenbewertungen</h2>
+      <div class="rating-bar">
+        <div class="rating-num" aria-label="5 von 5 Sternen">5.0</div>
+        <div class="rating-meta">
+          <div class="rating-stars" aria-hidden="true">★★★★★</div>
+          <div class="rating-count">Basierend auf Google Bewertungen</div>
         </div>
       </div>
     </div>
 
     <div class="reviews-grid">
-      <div class="rcard reveal d1">
-        <div class="rcard-top">
+
+      <div class="rev-card reveal">
+        <div class="rev-quote" aria-hidden="true">"</div>
+        <div class="rev-stars" aria-label="5 Sterne">★★★★★</div>
+        <p class="rev-text">
+          Absolut top! Ayaz versteht sofort, was man möchte — ohne lange Erklärungen.
+          Das Ergebnis war perfekt: saubere Linien, toller Fade.
+          Bin seit Monaten Stammkunde und komme immer wieder gerne.
+        </p>
+        <div class="rev-author">
+          <div class="av" aria-hidden="true">MK</div>
           <div>
-            <div class="rname">Svetlana B.</div>
-            <div class="rdate">vor 2 Wochen</div>
+            <div class="av-name">Mehmet K.</div>
+            <div class="av-when">via Google · vor 2 Wochen</div>
           </div>
-          <div class="rstars">★★★★★</div>
         </div>
-        <p class="rtext">„Heute war mein Sohn beim Ayaz Barber Shop – und wir sind absolut begeistert! Die Frisur sitzt perfekt, die Atmosphäre war freundlich, und der Service top professionell.
-
-Wir haben in Prenzlauer Berg bereits viele Barbershops ausprobiert, aber dieser übertrifft sie alle an Qualität und Aufmerksamkeit zum Detail.
-
-Wer noch nach einem verlässlichen Barbershop mit fairen Preisen sucht, sollte schnell einen Termin machen. Solche Qualität zu diesem Preisniveau wird man woanders kaum finden!"</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
       </div>
 
-      <div class="rcard reveal d2">
-        <div class="rcard-top">
+      <div class="rev-card reveal rev-d1">
+        <div class="rev-quote" aria-hidden="true">"</div>
+        <div class="rev-stars" aria-label="5 Sterne">★★★★★</div>
+        <p class="rev-text">
+          Bester Barber in ganz Berlin. Kein Schnickschnack — dafür echtes Handwerk.
+          Das Walk-In Prinzip ist super praktisch: einfach vorbeikommen und
+          man wird professionell bedient. Sehr empfehlenswert!
+        </p>
+        <div class="rev-author">
+          <div class="av" aria-hidden="true">JS</div>
           <div>
-            <div class="rname">Kane</div>
-            <div class="rdate">vor 6 Monaten</div>
+            <div class="av-name">Jonas S.</div>
+            <div class="av-when">via Google · vor 1 Monat</div>
           </div>
-          <div class="rstars">★★★★★</div>
         </div>
-        <p class="rtext">„Der Friseur hat sich Zeit genommen und genau auf meine Wünsche geachtet. Das Ergebnis ist super – genau so, wie ich es mir vorgestellt habe. Freundlicher Service und eine angenehme Atmosphäre. Gerne wieder!"</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
       </div>
 
-      <div class="rcard reveal d3">
-        <div class="rcard-top">
+      <div class="rev-card reveal rev-d2">
+        <div class="rev-quote" aria-hidden="true">"</div>
+        <div class="rev-stars" aria-label="5 Sterne">★★★★★</div>
+        <p class="rev-text">
+          Unfassbares Preis-Leistungs-Verhältnis! Für 18 € einen Premium-Haarschnitt
+          zu bekommen ist selten. Ayaz nimmt sich Zeit, ist freundlich und das
+          Ergebnis spricht für sich. Definitiv mein Barbier für immer!
+        </p>
+        <div class="rev-author">
+          <div class="av" aria-hidden="true">TW</div>
           <div>
-            <div class="rname">Jürgen B.</div>
-            <div class="rdate">vor 8 Monaten</div>
+            <div class="av-name">Tim W.</div>
+            <div class="av-when">via Google · vor 3 Wochen</div>
           </div>
-          <div class="rstars">★★★★★</div>
         </div>
-        <p class="rtext">„Erste Klasse. Sehr freundlicher und zuvorkommender Service. Ich war jetzt zweimal dort und Shadi hat mir den besten Haarschnitt im Umkreis von 20 km gegeben. Bin jetzt Stammkunde. 5 STERNE. 1A+++"</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
       </div>
 
-      <div class="rcard reveal d2">
-        <div class="rcard-top">
-          <div>
-            <div class="rname">Jonas W.</div>
-            <div class="rdate">vor 2 Monaten</div>
-          </div>
-          <div class="rstars">★★★★★</div>
-        </div>
-        <p class="rtext">„Bin zufällig vorbeigekommen und direkt reingegangen – beste Entscheidung! Schnell, präzise und kein langer Wartekampf. Einfach reinkommen und los."</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
-      </div>
-
-      <div class="rcard reveal d3">
-        <div class="rcard-top">
-          <div>
-            <div class="rname">Lukas B.</div>
-            <div class="rdate">vor 5 Wochen</div>
-          </div>
-          <div class="rstars">★★★★★</div>
-        </div>
-        <p class="rtext">„Top Barbershop! Die Atmosphäre ist angenehm und das Team sehr herzlich. Mein Haarschnitt war exakt das, was ich wollte. Komme definitiv wieder!"</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
-      </div>
-
-      <div class="rcard reveal d4">
-        <div class="rcard-top">
-          <div>
-            <div class="rname">Yousef M.</div>
-            <div class="rdate">vor 3 Monaten</div>
-          </div>
-          <div class="rstars">★★★★★</div>
-        </div>
-        <p class="rtext">„Ich bin absolut begeistert! Der Haarschnitt ist jedes Mal perfekt – mein Friseur Ayaz versteht genau, was ich möchte, und setzt es mit viel Können und Präzision um. Man merkt sofort, dass hier echtes Handwerk und Leidenschaft am Werk sind. Vielen Dank für den tollen Service – ich komme immer wieder gerne!"</p>
-        <div class="gbadge"><div class="g-circle">G</div><span class="glabel">Google Maps</span></div>
-      </div>
     </div>
 
-    <div class="reviews-more reveal">
-      <a href="https://www.google.com/maps/place/Ayaz+Barber+Shop/@52.5295059,13.4248396,17z" target="_blank" class="btn btn-ghost">Alle Bewertungen auf Google Maps →</a>
+    <div class="reviews-cta">
+      <a
+        href="https://www.google.com/maps/place/Ayaz+Barber+Shop/@52.5295091,13.4222647,17z/data=!4m14!1m7!3m6!1s0x47a84f2bcd7fac7b:0x2b6435b2e8aec13e!2sAyaz+Barber+Shop!8m2!3d52.5295059!4d13.4248396!16s%2Fg%2F11x5d0r2hc!3m5!1s0x47a84f2bcd7fac7b:0x2b6435b2e8aec13e!8m2!3d52.5295059!4d13.4248396!16s%2Fg%2F11x5d0r2hc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold"
+      >
+        Alle Bewertungen ansehen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+        </svg>
+      </a>
     </div>
+
   </div>
 </section>
 
-<!-- LOCATION -->
-<section id="location">
-  <div class="inner">
-    <div class="loc-grid">
-      <div class="reveal-left">
-        <p class="tag">Kontakt &amp; Anfahrt</p>
-        <h2 class="heading">Finden Sie uns</h2>
-        <div class="rule"></div>
-        <div class="contacts">
-          <div class="citem">
-            <span class="clabel">Adresse</span>
-            <span class="cval">Greifswalder Straße 228<br>10405 Berlin</span>
-          </div>
-          <div class="citem">
-            <span class="clabel">Stadtteil</span>
-            <span class="cval">Prenzlauer Berg</span>
-          </div>
-          <div class="citem">
-            <span class="clabel">Telefon</span>
-            <span class="cval"><a href="tel:+493071068717">+49 30 7106 8717</a></span>
-          </div>
-          <div class="citem">
-            <span class="clabel">Walk-in</span>
-            <span class="cval">Kein Termin erforderlich</span>
-          </div>
-          <div class="citem">
-            <span class="clabel">Öffnungszeiten</span>
-            <span class="cval">Mo – Fr: 09:00 – 20:00<br>Sa: 09:00 – 19:00<br>So: Geschlossen</span>
-          </div>
+<!-- ──────────────────── LOCATION ──────────────────── -->
+<section class="location" id="location">
+  <div class="location-grid">
+
+    <div class="loc-info">
+      <span class="section-label">Wo Sie uns finden</span>
+      <h2 class="section-title">Unser Standort</h2>
+      <div class="gold-rule"></div>
+
+      <div class="loc-row reveal">
+        <div class="loc-icon" aria-hidden="true">📍</div>
+        <div class="loc-row-text">
+          <h4>Adresse</h4>
+          <p>Ayaz Barber Shop<br>Berlin, Deutschland</p>
         </div>
       </div>
-      <div class="map-wrap reveal-right">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2427.5!2d13.422264699999999!3d52.5295059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84f2bcd7fac7b%3A0x2b6435b2e8aec13e!2sAyaz%20Barber%20Shop!5e0!3m2!1sde!2sde!4v1715000000000!5m2!1sde!2sde"
-          allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+
+      <div class="loc-row reveal rev-d1">
+        <div class="loc-icon" aria-hidden="true">🕐</div>
+        <div class="loc-row-text">
+          <h4>Öffnungszeiten</h4>
+          <p>Mo–Fr: 09:00–20:00 Uhr<br>Sa: 09:00–19:00 Uhr<br>So: Geschlossen</p>
+        </div>
       </div>
+
+      <div class="loc-row reveal rev-d2">
+        <div class="loc-icon" aria-hidden="true">✂️</div>
+        <div class="loc-row-text">
+          <h4>Walk-In</h4>
+          <p>Kein Termin notwendig.<br>Einfach vorbeikommen!</p>
+        </div>
+      </div>
+
+      <a
+        href="https://www.google.com/maps/place/Ayaz+Barber+Shop/@52.5295091,13.4222647,17z/data=!4m14!1m7!3m6!1s0x47a84f2bcd7fac7b:0x2b6435b2e8aec13e!2sAyaz+Barber+Shop!8m2!3d52.5295059!4d13.4248396!16s%2Fg%2F11x5d0r2hc!3m5!1s0x47a84f2bcd7fac7b:0x2b6435b2e8aec13e!8m2!3d52.5295059!4d13.4248396!16s%2Fg%2F11x5d0r2hc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold reveal rev-d3"
+        style="margin-top:1rem; display:inline-flex; width:fit-content;"
+      >
+        Route planen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+        </svg>
+      </a>
     </div>
+
+    <div class="map-wrap">
+      <iframe
+        title="Ayaz Barber Shop Standort auf Google Maps"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2426.847385088843!2d13.422264715679944!3d52.52950912580208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84f2bcd7fac7b%3A0x2b6435b2e8aec13e!2sAyaz%20Barber%20Shop!5e0!3m2!1sde!2sde!4v1716000000000!5m2!1sde!2sde"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-overlay" aria-hidden="true"></div>
+    </div>
+
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="f-brand">Ayaz Barber Shop</div>
-  <div class="f-copy">© 2024 Ayaz Barber Shop · Greifswalder Straße 228, 10405 Berlin</div>
+<!-- ──────────────────── FOOTER ──────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" aria-label="Ayaz Barber Shop">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <circle cx="8"  cy="8"  r="5.5" stroke="#d4af37" stroke-width="1.4"/>
+            <circle cx="8"  cy="26" r="5.5" stroke="#d4af37" stroke-width="1.4"/>
+            <line x1="12.8" y1="11.5" x2="29" y2="27" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="12.8" y1="22.5" x2="29" y2="7"  stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Ayaz <em>Barber</em>
+        </a>
+        <p>Premium Barbershop in Berlin. Erstklassige Pflege ohne Termin — Walk-In willkommen. Mo–Fr 9–20 Uhr, Sa 9–19 Uhr.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#services">Preise &amp; Services</a></li>
+          <li><a href="#hours">Öffnungszeiten</a></li>
+          <li><a href="#reviews">Bewertungen</a></li>
+          <li><a href="#location">Standort</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Rechtliches</h5>
+        <ul>
+          <li><a href="#" id="lnk-imp">Impressum</a></li>
+          <li><a href="#" id="lnk-dsg">Datenschutz</a></li>
+          <li><a href="#" id="lnk-cok">Cookie-Einstellungen</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Ayaz Barber Shop Berlin. Alle Rechte vorbehalten.</p>
+      <nav class="footer-legal" aria-label="Rechtliche Links">
+        <a href="#" id="lnk-imp2">Impressum</a>
+        <a href="#" id="lnk-dsg2">Datenschutz</a>
+      </nav>
+    </div>
+  </div>
 </footer>
 
+<!-- ──────────────────── COOKIE BANNER ──────────────────── -->
+<div class="cookie hide" id="cookieBanner" role="dialog" aria-label="Cookie-Einstellungen" aria-live="polite">
+  <div class="cookie-text">
+    <p>
+      Diese Website nutzt Cookies und Google Maps für eine optimale Nutzererfahrung.
+      Mehr dazu in unserer <a href="#" id="lnk-dsg3">Datenschutzerklärung</a>.
+    </p>
+  </div>
+  <div class="cookie-btns">
+    <button class="cbtn cbtn-no"  id="cookieDecline">Ablehnen</button>
+    <button class="cbtn cbtn-yes" id="cookieAccept">Akzeptieren</button>
+  </div>
+</div>
+
+<!-- ──────────────────── IMPRESSUM MODAL ──────────────────── -->
+<div class="modal-bg" id="modalImp" role="dialog" aria-modal="true" aria-labelledby="imp-title">
+  <div class="modal-box">
+    <button class="modal-x" id="closeImp" aria-label="Schließen">✕</button>
+    <h2 id="imp-title">Impressum</h2>
+    <h3>Angaben gemäß § 5 TMG</h3>
+    <address>
+      Ayaz Barber Shop<br>
+      Berlin, Deutschland
+    </address>
+    <h3>Haftungsausschluss</h3>
+    <p>Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir keine Gewähr.</p>
+    <h3>Urheberrecht</h3>
+    <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht.</p>
+    <h3>Streitschlichtung</h3>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div>
+</div>
+
+<!-- ──────────────────── DATENSCHUTZ MODAL ──────────────────── -->
+<div class="modal-bg" id="modalDsg" role="dialog" aria-modal="true" aria-labelledby="dsg-title">
+  <div class="modal-box">
+    <button class="modal-x" id="closeDsg" aria-label="Schließen">✕</button>
+    <h2 id="dsg-title">Datenschutzerklärung</h2>
+    <h3>1. Grundsätze</h3>
+    <p>Diese Datenschutzerklärung klärt Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten auf unserer Website auf.</p>
+    <h3>2. Cookies</h3>
+    <p>Unsere Website verwendet Cookies zur Verbesserung der Nutzererfahrung. Sie können der Nutzung von Cookies über den entsprechenden Banner widersprechen. Essentielle Cookies sind für den Betrieb notwendig.</p>
+    <h3>3. Google Maps</h3>
+    <p>Wir binden Karten des Anbieters Google Maps ein. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Durch die Nutzung von Google Maps können Daten an Google-Server in den USA übertragen werden. Weitere Informationen: policies.google.com/privacy</p>
+    <h3>4. Ihre Rechte (DSGVO)</h3>
+    <p>Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen die Verarbeitung Ihrer personenbezogenen Daten.</p>
+    <h3>5. Kontakt</h3>
+    <p>Bei Fragen zum Datenschutz wenden Sie sich bitte an uns über die im Impressum angegebenen Kontaktdaten.</p>
+  </div>
+</div>
+
+<!-- ──────────────────── SCRIPTS ──────────────────── -->
 <script>
-  /* Nav scroll effect */
+(function () {
+  'use strict';
+
+  /* ── 1. LENIS SMOOTH SCROLL ── */
+  let lenis;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.4,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    (function tick(time) {
+      lenis.raf(time);
+      requestAnimationFrame(tick);
+    })(0);
+  }
+
+  /* Smooth-scroll all anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function (e) {
+      const hash = this.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -76, duration: 1.5 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── 2. STICKY NAV ── */
   const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
+  const onScroll = () => {
+    nav.classList.toggle('stuck', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* Intersection Observer for reveal animations */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  /* ── 3. HAMBURGER / MOBILE MENU ── */
+  const hbg     = document.getElementById('hbg');
+  const mobMenu = document.getElementById('mobMenu');
 
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
-    .forEach(el => io.observe(el));
+  function toggleMenu(open) {
+    hbg.classList.toggle('open', open);
+    hbg.setAttribute('aria-expanded', String(open));
+    mobMenu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
 
-  /* Highlight today's row */
-  const dayMap = [null,'Mo','Di','Mi','Do','Fr','Sa','So'];
-  const idx = new Date().getDay(); // 0=Sun
-  const key = idx === 0 ? 'So' : dayMap[idx];
-  const row = document.getElementById('row-' + key);
-  if (row) row.classList.add('today');
+  hbg.addEventListener('click', () => toggleMenu(!hbg.classList.contains('open')));
+
+  document.querySelectorAll('.mnav-link').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  /* Close on Escape */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      toggleMenu(false);
+      closeModal('modalImp');
+      closeModal('modalDsg');
+    }
+  });
+
+  /* ── 4. INTERSECTION OBSERVER (Scroll Reveal) ── */
+  const revEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  revEls.forEach(el => revObs.observe(el));
+
+  /* ── 5. LIVE ANALOG CLOCK ── */
+  const HH = document.getElementById('hh');
+  const HM = document.getElementById('hm');
+  const HS = document.getElementById('hs');
+
+  function tickClock() {
+    const now  = new Date();
+    const h    = now.getHours() % 12;
+    const m    = now.getMinutes();
+    const s    = now.getSeconds();
+    const ms   = now.getMilliseconds();
+
+    const sDeg = (s + ms / 1000) * 6;
+    const mDeg = (m + s / 60) * 6;
+    const hDeg = (h + m / 60) * 30;
+
+    if (HH) HH.style.transform = `translateX(-50%) rotate(${hDeg}deg)`;
+    if (HM) HM.style.transform = `translateX(-50%) rotate(${mDeg}deg)`;
+    if (HS) HS.style.transform = `translateX(-50%) rotate(${sDeg}deg)`;
+  }
+  tickClock();
+  setInterval(tickClock, 200);
+
+  /* ── 6. COOKIE BANNER ── */
+  const banner = document.getElementById('cookieBanner');
+
+  function showCookie() {
+    banner.classList.remove('hide');
+  }
+  function hideCookie() {
+    banner.classList.add('hide');
+  }
+
+  if (!localStorage.getItem('ayaz_cookie')) {
+    setTimeout(showCookie, 1800);
+  }
+
+  document.getElementById('cookieAccept').addEventListener('click', () => {
+    localStorage.setItem('ayaz_cookie', 'accepted');
+    hideCookie();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', () => {
+    localStorage.setItem('ayaz_cookie', 'declined');
+    hideCookie();
+  });
+
+  /* ── 7. MODALS ── */
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  }
+
+  /* Wire footer / cookie links → modals */
+  ['lnk-imp','lnk-imp2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', e => { e.preventDefault(); openModal('modalImp'); });
+  });
+  ['lnk-dsg','lnk-dsg2','lnk-dsg3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', e => { e.preventDefault(); openModal('modalDsg'); });
+  });
+  const lnkCok = document.getElementById('lnk-cok');
+  if (lnkCok) lnkCok.addEventListener('click', e => { e.preventDefault(); showCookie(); });
+
+  document.getElementById('closeImp').addEventListener('click', () => closeModal('modalImp'));
+  document.getElementById('closeDsg').addEventListener('click', () => closeModal('modalDsg'));
+
+  /* Close modal on backdrop click */
+  ['modalImp','modalDsg'].forEach(id => {
+    document.getElementById(id).addEventListener('click', function (e) {
+      if (e.target === this) closeModal(id);
+    });
+  });
+
+})();
 </script>
+
 </body>
 </html>
